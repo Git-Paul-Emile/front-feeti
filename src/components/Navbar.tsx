@@ -21,6 +21,15 @@ export function Navbar({ currentUser, onLogout, onNavigate, currentPage, selecte
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openDropdowns, setOpenDropdowns] = useState<string[]>([]);
   const FEETIPLAY_URL = ((import.meta as any).env?.VITE_FEETIPLAY_URL ?? '').trim();
+  const FEETIBLOG_URL = (import.meta.env.VITE_FEETIBLOG_URL ?? 'https://feetiblogfront.vercel.app').trim();
+
+  const navigateToNavItem = (key: string) => {
+    if (key === 'blog' && FEETIBLOG_URL) {
+      window.location.assign(FEETIBLOG_URL);
+      return;
+    }
+    onNavigate(key);
+  };
 
   const toggleDropdown = (key: string) =>
     setOpenDropdowns(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
@@ -31,7 +40,7 @@ export function Navbar({ currentUser, onLogout, onNavigate, currentPage, selecte
     { key: 'streaming', label: 'En live', hasDropdown: true },
     { key: 'deals-list', label: 'Bon plan', hasDropdown: false },
     { key: 'leisure', label: 'Loisirs', hasDropdown: false },
-    { key: 'blog', label: 'Féétiche' },
+    { key: 'blog', label: 'Feeti Blog' },
   ];
 
   return (
@@ -306,7 +315,7 @@ export function Navbar({ currentUser, onLogout, onNavigate, currentPage, selecte
                 </DropdownMenu>
               ) : (
                 <button
-                  onClick={() => onNavigate(item.key)}
+                  onClick={() => navigateToNavItem(item.key)}
                   className={`text-[#03033b] text-[16px] xl:text-[18px] 2xl:text-[20px] transition-all hover:text-[#16BDA0] ${
                     item.isActive ? 'font-bold text-[#16BDA0]' : 'font-normal hover:font-bold'
                   }`}
@@ -501,7 +510,7 @@ export function Navbar({ currentUser, onLogout, onNavigate, currentPage, selecte
                       ) : (
                         <button
                           onClick={() => {
-                            onNavigate(item.key);
+                            navigateToNavItem(item.key);
                             setIsMobileMenuOpen(false);
                           }}
                           className={`w-full text-left py-3 text-base font-semibold transition-colors ${

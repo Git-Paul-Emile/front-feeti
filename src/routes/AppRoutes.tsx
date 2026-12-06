@@ -190,6 +190,8 @@ const LegalPages             = lazy(() => import('../components/pages/LegalPages
 const FAQPage                = lazy(() => import('../components/pages/FAQPage').then(m => ({ default: m.FAQPage })));
 const LegalDocumentPage      = lazy(() => import('../components/pages/LegalDocumentPage').then(m => ({ default: m.LegalDocumentPage })));
 const ContactPage            = lazy(() => import('../components/pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const FeetiAccessPage        = lazy(() => import('../components/pages/FeetiAccessPage').then(m => ({ default: m.FeetiAccessPage })));
+const NaFeetiPage            = lazy(() => import('../components/pages/NaFeetiPage').then(m => ({ default: m.NaFeetiPage })));
 const MyFavoritesPage        = lazy(() => import('../components/pages/MyFavoritesPage').then(m => ({ default: m.MyFavoritesPage })));
 const QRScannerPage          = lazy(() => import('../components/pages/QRScannerPage').then(m => ({ default: m.QRScannerPage })));
 const OrganizerFinancialDashboard = lazy(() => import('../components/pages/OrganizerFinancialDashboard'));
@@ -1237,6 +1239,8 @@ export function AppRoutes() {
         <Route path="/legal/faq"          element={<FAQPage />} />
         <Route path="/legal/contact"      element={<Navigate to="/contact" replace />} />
         <Route path="/contact"            element={<ContactPage />} />
+        <Route path="/access"             element={<FeetiAccessPage />} />
+        <Route path="/na-feeti"           element={<NaFeetiPage />} />
         <Route path="/legal/:page"        element={<LegalRoute />} />
         <Route path="/login"              element={<LoginRoute />} />
         <Route path="/login/google-complete" element={<GoogleCompletionPage />} />

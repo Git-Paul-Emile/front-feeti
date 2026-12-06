@@ -28,5 +28,29 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "access.feetistore.com"
+        }
+      ],
+      "destination": "https://www.feetistore.com/access",
+      "permanent": false
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "na.feetistore.com"
+        }
+      ],
+      "destination": "https://www.feetistore.com/na-feeti",
+      "permanent": false
+    }
   ]
 }

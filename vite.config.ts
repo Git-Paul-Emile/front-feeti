@@ -17,7 +17,7 @@
     plugins: [
       react(),
       sitemap({
-        hostname: 'https://feeti.io',
+        hostname: 'https://www.feetistore.com',
         outDir: 'build',
         dynamicRoutes: [
           '/',

@@ -12,7 +12,7 @@ export function RefundPolicyPage() {
       <SEO
         title="Politique de Remboursement"
         description="Conditions de remboursement des billets achetés sur Feeti. Délais, procédures et cas éligibles au remboursement."
-        url="https://feeti.io/legal/refund"
+        url="https://www.feetistore.com/legal/refund"
         keywords="remboursement billet feeti, politique remboursement, annulation événement"
       />
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">

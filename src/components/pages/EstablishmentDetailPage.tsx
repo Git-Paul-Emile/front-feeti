@@ -106,7 +106,7 @@ export function EstablishmentDetailPage({ onBack, establishmentId }: Establishme
       <SEO
         title={item?.name || 'Établissement'}
         description={item?.description?.slice(0, 160) || 'Découvrez cet établissement sur Feeti Loisirs.'}
-        url={`https://feeti.io/leisure/establishment/${establishmentId}`}
+        url={`https://www.feetistore.com/leisure/establishment/${establishmentId}`}
         image={item?.image || undefined}
         type="article"
         keywords={item?.name ? `${item.name}, ${item.category || 'loisirs'}, afrique, feeti` : 'loisirs afrique feeti'}

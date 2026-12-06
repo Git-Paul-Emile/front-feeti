@@ -215,7 +215,7 @@ export function EventDetailPage({ event, onBack, onPurchase, onStreamWatch, curr
       <SEO
         title={event.title}
         description={event.description?.slice(0, 160) || `Achetez vos billets pour ${event.title} sur Feeti.`}
-        url={`https://feeti.io/events/${event.id}`}
+        url={`https://www.feetistore.com/events/${event.id}`}
         image={event.image || undefined}
         type="article"
         keywords={`${event.title}, billets, événement, ${event.location || 'afrique'}`}

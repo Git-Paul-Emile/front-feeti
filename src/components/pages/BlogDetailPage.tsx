@@ -121,7 +121,7 @@ export function BlogDetailPage({ postId, onBack, onNavigate }: BlogDetailPagePro
       <SEO
         title={post?.title || 'Article'}
         description={post?.excerpt?.slice(0, 160) || 'Lisez cet article sur le blog Feeti.'}
-        url={`https://feeti.io/blog/${postId}`}
+        url={`https://www.feetistore.com/blog/${postId}`}
         image={post?.image || undefined}
         type="article"
         keywords={post?.tags ? parseTags(post.tags).join(', ') : 'blog feeti, actualités'}

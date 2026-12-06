@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { allowPublicArea } from '../../config/siteMode';
 import { SEO } from '../SEO';
 import { useForm } from 'react-hook-form';
 import { Eye, EyeOff } from 'lucide-react';
@@ -227,7 +228,8 @@ function inputClass(hasError: boolean) {
 function LoginForm({ onLogin, onGoogleLogin, onSwitchToRegister, onForgotPassword }: {
   onLogin: LoginPageProps['onLogin'];
   onGoogleLogin?: LoginPageProps['onGoogleLogin'];
-  onSwitchToRegister: () => void;
+  /** Absent sur le domaine d'administration : aucune inscription n'y est proposée. */
+  onSwitchToRegister?: () => void;
   onForgotPassword?: () => void;
 }) {
   const [serverError, setServerError] = useState('');
@@ -354,14 +356,16 @@ function LoginForm({ onLogin, onGoogleLogin, onSwitchToRegister, onForgotPasswor
         </span>
       </button>
 
-      <div className="text-center pt-2">
-        <p className="text-white text-[14px] font-medium">
-          Pas de compte ?{' '}
-          <button type="button" onClick={onSwitchToRegister} className="text-[#0487ff] underline hover:text-[#0670d4] transition-colors">
-            Inscription
-          </button>
-        </p>
-      </div>
+      {onSwitchToRegister && (
+        <div className="text-center pt-2">
+          <p className="text-white text-[14px] font-medium">
+            Pas de compte ?{' '}
+            <button type="button" onClick={onSwitchToRegister} className="text-[#0487ff] underline hover:text-[#0670d4] transition-colors">
+              Inscription
+            </button>
+          </p>
+        </div>
+      )}
 
       {/* Modal mot de passe oublié */}
       {showForgot && (
@@ -533,7 +537,6 @@ function RegisterForm({ onRegister, onSwitchToLogin, onGoogleRegister }: {
     { value: 'user', label: 'Participant' },
     { value: 'organizer', label: 'Organisateur' },
     { value: 'establishment_owner', label: 'Propriétaire établ.' },
-    { value: 'admin', label: 'Administrateur (test)' },
   ];
   const availableCities = CITIES_BY_COUNTRY[countryValue] ?? [];
   const selectedCountry = countries.find(c => c.name === countryValue);
@@ -881,16 +884,19 @@ function RegisterForm({ onRegister, onSwitchToLogin, onGoogleRegister }: {
 // ── Page principale ──────────────────────────────────────────────────────────
 export function LoginPage({ onLogin, onRegister, onGoogleLogin, onGoogleRegister, onForgotPassword, onBack }: LoginPageProps) {
   // ?mode=signup (ex. lien de parrainage /ref/:code) ouvre directement l'inscription
-  const [isLogin, setIsLogin] = useState(
+  const [isLoginState, setIsLogin] = useState(
     () => new URLSearchParams(window.location.search).get('mode') !== 'signup'
   );
+  // Domaine d'administration : connexion uniquement, pas d'inscription.
+  const isAdminLogin = !allowPublicArea;
+  const isLogin = isAdminLogin || isLoginState;
 
   return (
     <div className="bg-[#0e0434] relative size-full min-h-screen" data-name="Login">
       <SEO
         title="Connexion & Inscription"
         description="Connectez-vous ou créez votre compte Feeti pour accéder à la billetterie, au streaming live et aux loisirs en Afrique."
-        url="https://feeti.io/login"
+        url="https://www.feetistore.com/login"
         keywords="connexion feeti, inscription, compte feeti, login"
       />
       <div className="flex flex-row items-center justify-center relative size-full min-h-screen px-4">
@@ -899,17 +905,19 @@ export function LoginPage({ onLogin, onRegister, onGoogleLogin, onGoogleRegister
             {/* En-tête */}
             <div className="text-center mb-6">
               <h1 className="text-white text-[40px] font-['Inter',sans-serif] font-bold leading-[1.04] tracking-[-1.6px] mb-3">
-                {isLogin ? 'Fééter' : 'Devenir Fééteur(se)'}
+                {isAdminLogin ? 'Espace administrateur' : isLogin ? 'Fééter' : 'Devenir Fééteur(se)'}
               </h1>
               <p className="text-white text-[17.2px] font-['Inter',sans-serif] leading-[22.933px] tracking-[-0.516px] opacity-80 max-w-[360px] mx-auto">
-                {isLogin
+                {isAdminLogin
+                  ? 'Connectez-vous avec votre compte administrateur Fééti'
+                  : isLogin
                   ? 'Connectez-vous à votre compte Feeti pour accéder à vos billets'
                   : 'Créez votre compte pour découvrir les événements Feeti'}
               </p>
             </div>
 
             {isLogin ? (
-              <LoginForm onLogin={onLogin} onGoogleLogin={onGoogleLogin} onSwitchToRegister={() => setIsLogin(false)} onForgotPassword={onForgotPassword} />
+              <LoginForm onLogin={onLogin} onGoogleLogin={onGoogleLogin} onSwitchToRegister={isAdminLogin ? undefined : () => setIsLogin(false)} onForgotPassword={onForgotPassword} />
             ) : (
               <RegisterForm onRegister={onRegister} onGoogleRegister={onGoogleRegister} onSwitchToLogin={() => setIsLogin(true)} />
             )}

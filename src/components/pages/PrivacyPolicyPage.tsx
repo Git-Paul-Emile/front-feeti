@@ -12,7 +12,7 @@ export function PrivacyPolicyPage() {
       <SEO
         title="Politique de Confidentialité"
         description="Découvrez comment Feeti collecte, utilise et protège vos données personnelles conformément au RGPD et aux lois africaines applicables."
-        url="https://feeti.io/legal/privacy"
+        url="https://www.feetistore.com/legal/privacy"
         keywords="confidentialité feeti, données personnelles, RGPD, protection données"
       />
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">

@@ -202,7 +202,7 @@ export function EventsListPage({
       <SEO
         title="Événements"
         description="Découvrez tous les événements disponibles sur Feeti : concerts, festivals, conférences, spectacles. Achetez vos billets en ligne en toute sécurité."
-        url="https://feeti.io/events"
+        url="https://www.feetistore.com/events"
         keywords="événements afrique, concerts, festivals, billets, spectacles, agenda culturel"
       />
 

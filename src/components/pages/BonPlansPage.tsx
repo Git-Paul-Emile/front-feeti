@@ -107,7 +107,7 @@ export function BonPlansPage({ onBack, onNavigate, filter }: BonPlansPageProps) 
       <SEO
         title="Bons Plans — Offres & Promotions"
         description="Découvrez les meilleurs bons plans, offres spéciales et promotions en Afrique sur Feeti. Restaurants, hôtels, activités et événements à prix réduit."
-        url="https://feeti.io/deals"
+        url="https://www.feetistore.com/deals"
         keywords="bons plans afrique, promotions, offres spéciales, réductions, feeti deals"
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">

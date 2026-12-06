@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /favorites
+Disallow: /feeti-na-feeti
+Disallow: /creator
+Disallow: /establishment
+Disallow: /organizer
+Disallow: /controller
+Disallow: /verify
+Disallow: /scan
+Disallow: /admin
+Disallow: /back-office
+Disallow: /ref/
+Disallow: /events/*/buy
+
+Sitemap: https://www.feetistore.com/sitemap.xml

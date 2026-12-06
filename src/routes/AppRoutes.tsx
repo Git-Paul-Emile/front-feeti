@@ -149,6 +149,8 @@ import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
 import { ScrollUpButton } from '../components/ScrollUpButton';
 import { CookieBanner } from '../components/CookieBanner';
+import { AdminAreaOnly, AdminHostGate } from '../components/AdminSiteGate';
+import { allowPublicArea } from '../config/siteMode';
 import { CookiePreferences } from '../components/CookiePreferences';
 import { Toaster } from '../components/ui/sonner';
 import { HomePage } from '../components/pages/HomePage';
@@ -298,7 +300,7 @@ function Layout() {
   return (
     <>
       <ScrollToTop />
-      {!isLoginPage && (
+      {!isLoginPage && allowPublicArea && (
         <Navbar
           currentUser={currentUser}
           onLogin={handleLogin}
@@ -312,10 +314,12 @@ function Layout() {
       )}
 
       <Suspense fallback={<PageLoader />}>
-        <Outlet context={{ currentUser, handleNavigate, handleLogin }} />
+        <AdminHostGate>
+          <Outlet context={{ currentUser, handleNavigate, handleLogin }} />
+        </AdminHostGate>
       </Suspense>
 
-      {!isLoginPage && <Footer onNavigate={handleNavigate} onLegalPageNavigate={(page) => navigate(`/legal/${page}`)} />}
+      {!isLoginPage && allowPublicArea && <Footer onNavigate={handleNavigate} onLegalPageNavigate={(page) => navigate(`/legal/${page}`)} />}
       {!isPanel && <ScrollUpButton />}
       <CookieBanner onPreferencesClick={() => setShowCookiePreferences(true)} />
       {showCookiePreferences && (
@@ -380,10 +384,10 @@ function EventDetailRoute() {
 }
 
 /**
- * return_url transmis par une page événement ({slug}.feeti.io) : accepté seulement
+ * return_url transmis par une page événement ({slug}.feetistore.com) : accepté seulement
  * pour un sous-domaine du domaine des pages (ou *.localhost en dev), jamais une URL arbitraire.
  */
-const EVENT_PAGES_ROOT_DOMAIN = (import.meta.env.VITE_EVENT_PAGES_ROOT_DOMAIN as string | undefined) || 'feeti.io';
+const EVENT_PAGES_ROOT_DOMAIN = (import.meta.env.VITE_EVENT_PAGES_ROOT_DOMAIN as string | undefined) || 'feetistore.com';
 function safeEventPageReturnUrl(raw: string | null): string | null {
   if (!raw) return null;
   try {
@@ -713,9 +717,15 @@ function HomeRoute() {
 function EventsRoute() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const { user: currentUser } = useAuth();
   const { selectedCountry } = useCountry();
   const state = (location.state ?? {}) as Record<string, unknown>;
+  // Filtre catégorie : état de navigation interne, sinon paramètre d'URL (?category=Concert),
+  // utilisé par les liens entrants des autres sites Fééti (blog).
+  const categoryFilter =
+    (typeof state.categoryFilter === 'string' ? state.categoryFilter : undefined) ??
+    (searchParams.get('category')?.trim() || undefined);
   const [events, setEvents] = useState<AppEvent[]>([]);
   const [favoriteIds, setFavoriteIds] = useState<Set<string>>(new Set());
 
@@ -772,7 +782,7 @@ function EventsRoute() {
       }}
       onStreamWatch={(id: string) => navigate(`/streaming/${id}`)}
       onWishlist={handleWishlist}
-      initialCategoryFilter={state.categoryFilter as string | undefined}
+      initialCategoryFilter={categoryFilter}
       initialTypeFilter={state.typeFilter as 'all' | 'live' | 'in-person' | undefined}
       initialFeaturedFilter={state.featuredFilter === true}
       initialMonthFilter={state.monthFilter === true}
@@ -1266,13 +1276,15 @@ export function AppRoutes() {
 
         <Route path="/scan/access/:eventId" element={<AccessScannerRoute />} />
 
-        {/* Routes protégées — admin */}
-        <Route element={<ProtectedRoute requiredRole="admin" />}>
-          <Route path="/admin"            element={<AdminRoute />} />
-          <Route path="/admin/finance"    element={<AdminFinancialDashboard />} />
-          <Route path="/admin/audit"      element={<AdminAuditPage />} />
-          <Route path="/admin/feeti-na-feeti" element={<FeetiNaFeetiAdminRoute />} />
-          <Route path="/back-office"      element={<BackOfficeRoute />} />
+        {/* Routes protégées — admin (servies uniquement sur le domaine d'administration) */}
+        <Route element={<AdminAreaOnly />}>
+          <Route element={<ProtectedRoute requiredRole="admin" />}>
+            <Route path="/admin"            element={<AdminRoute />} />
+            <Route path="/admin/finance"    element={<AdminFinancialDashboard />} />
+            <Route path="/admin/audit"      element={<AdminAuditPage />} />
+            <Route path="/admin/feeti-na-feeti" element={<FeetiNaFeetiAdminRoute />} />
+            <Route path="/back-office"      element={<BackOfficeRoute />} />
+          </Route>
         </Route>
 
         {/* Fallback */}

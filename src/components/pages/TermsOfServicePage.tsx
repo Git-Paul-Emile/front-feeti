@@ -12,7 +12,7 @@ export function TermsOfServicePage() {
       <SEO
         title="Conditions Générales d'Utilisation"
         description="Consultez les conditions générales d'utilisation de Feeti. Règles d'accès à la plateforme de billetterie, streaming et loisirs en Afrique."
-        url="https://feeti.io/legal/terms"
+        url="https://www.feetistore.com/legal/terms"
         keywords="CGU feeti, conditions utilisation, billetterie afrique"
       />
       {/* Header */}

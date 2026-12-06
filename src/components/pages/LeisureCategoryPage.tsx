@@ -77,7 +77,7 @@ export function LeisureCategoryPage({ categorySlug, pageTitle, heroBg }: Leisure
       <SEO
         title={pageTitle}
         description={`Découvrez les meilleures adresses ${pageTitle.toLowerCase()} en Afrique sur Feeti Loisirs. Réservez facilement en ligne.`}
-        url={`https://feeti.io/leisure/${categorySlug}`}
+        url={`https://www.feetistore.com/leisure/${categorySlug}`}
         keywords={`${pageTitle.toLowerCase()}, loisirs afrique, feeti, réservation`}
       />
       {/* Hero */}

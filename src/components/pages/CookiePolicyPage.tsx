@@ -12,7 +12,7 @@ export function CookiePolicyPage() {
       <SEO
         title="Politique de Cookies"
         description="Informations sur l'utilisation des cookies sur Feeti : cookies essentiels, analytiques et marketing. Gérez vos préférences."
-        url="https://feeti.io/legal/cookies"
+        url="https://www.feetistore.com/legal/cookies"
         keywords="cookies feeti, politique cookies, gestion cookies"
       />
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">

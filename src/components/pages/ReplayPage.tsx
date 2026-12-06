@@ -415,7 +415,7 @@ export function ReplayPage({
       <SEO
         title="Replay — Revivez les meilleurs moments"
         description="Retrouvez les replays des meilleurs événements sur Feeti. Concerts, festivals et spectacles en replay à la demande."
-        url="https://feeti.io/replay"
+        url="https://www.feetistore.com/replay"
         keywords="replay concerts, événements replay, streaming replay afrique, revoir spectacles"
       />
       {/* Hero Slider */}

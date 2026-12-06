@@ -37,7 +37,7 @@ export function LegalDocumentPage({ slug }: { slug: LegalSlug }) {
 
   return (
     <div className="legal-doc">
-      <SEO title={doc.title} description={doc.description} url={`https://feeti.io/legal/${slug}`} />
+      <SEO title={doc.title} description={doc.description} url={`https://www.feetistore.com/legal/${slug}`} />
 
       <header className="legal-doc__hero">
         <p className="legal-doc__eyebrow">Pack juridique &amp; conformité</p>

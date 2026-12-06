@@ -12,7 +12,7 @@ export function LegalNoticePage() {
       <SEO
         title="Mentions Légales"
         description="Mentions légales de Feeti : informations sur l'éditeur, l'hébergeur et les droits de propriété intellectuelle de la plateforme."
-        url="https://feeti.io/legal/notice"
+        url="https://www.feetistore.com/legal/notice"
         keywords="mentions légales feeti, éditeur, hébergeur"
       />
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">

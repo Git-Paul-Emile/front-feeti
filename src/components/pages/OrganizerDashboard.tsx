@@ -144,7 +144,7 @@ export function OrganizerDashboard({
 
   // Promote modal state
   const [promoteEvent, setPromoteEvent] = useState<Event | null>(null);
-  // Page événement publique ({slug}.feeti.io) : modale lien / publication / partage / QR
+  // Page événement publique ({slug}.feetistore.com) : modale lien / publication / partage / QR
   const [eventPageEventId, setEventPageEventId] = useState<string | null>(null);
 
   // Delete confirmation state
@@ -2052,7 +2052,7 @@ export function OrganizerDashboard({
         }}
       />
 
-      {/* Page événement publique ({slug}.feeti.io) */}
+      {/* Page événement publique ({slug}.feetistore.com) */}
       <EventPageModal eventId={eventPageEventId} onClose={() => setEventPageEventId(null)} />
 
       {/* Modal de promotion self-service */}

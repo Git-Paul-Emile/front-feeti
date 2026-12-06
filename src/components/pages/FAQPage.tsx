@@ -58,7 +58,7 @@ export function FAQPage() {
       <SEO
         title="FAQ — Questions Fréquentes"
         description="Trouvez les réponses à vos questions sur Feeti : achat de billets, remboursements, streaming, contrôle d'accès et gestion de compte."
-        url="https://feeti.io/legal/faq"
+        url="https://www.feetistore.com/legal/faq"
         keywords="FAQ feeti, aide, questions fréquentes, support billetterie"
       />
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">

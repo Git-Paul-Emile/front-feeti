@@ -91,7 +91,7 @@ const HomePage = memo(function HomePage({ events, onEventSelect, onNavigate, onS
       <SEO
         title="Feeti | Tickets · Accès · Loisirs · Streaming"
         description="Feeti, plateforme tout-en-un de billetterie digitale, contrôle d'accès, loisirs et streaming live en Afrique. Sécurisé, data-driven, conçu pour les promoteurs, artistes et marques."
-        url="https://feeti.io"
+        url="https://www.feetistore.com"
         keywords="billetterie afrique, tickets événements, streaming live afrique, contrôle accès, loisirs, concerts"
       />
       {/* Slider Original Interactif */}

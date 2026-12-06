@@ -107,7 +107,7 @@ export function LeisurePage({ onNavigate: _onNavigate }: LeisurePageProps) {
       <SEO
         title="Loisirs — Hôtels, Restaurants, Sports & Sorties"
         description="Explorez les meilleurs hôtels, restaurants, activités sportives, bars et sorties en Afrique. La plateforme Feeti Loisirs réunit toutes vos envies en un seul endroit."
-        url="https://feeti.io/leisure"
+        url="https://www.feetistore.com/leisure"
         keywords="loisirs afrique, hôtels, restaurants, sports, bien-être, sorties, bar, nightlife"
       />
       {/* Hero Section */}

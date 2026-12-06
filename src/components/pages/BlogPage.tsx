@@ -137,7 +137,7 @@ export function BlogPage({ onBack, onPostSelect, onNavigate, initialCategory = '
       <SEO
         title="Blog — Actualités & Culture"
         description="Actualités culturelles, interviews d'artistes, conseils pour promoteurs et tout l'univers de l'événementiel africain sur le blog Feeti."
-        url="https://feeti.io/blog"
+        url="https://www.feetistore.com/blog"
         keywords="blog événementiel afrique, actualités culturelles, interviews artistes, promoteurs"
       />
       {/* Header */}

@@ -124,7 +124,7 @@ export function BonPlanDetailPage({ dealId, onBack, onEstablishmentClick }: BonP
       <SEO
         title={deal.title}
         description={deal.description?.slice(0, 160) || `Profitez de ce bon plan sur Feeti : ${deal.title}.`}
-        url={`https://feeti.io/deals/${dealId}`}
+        url={`https://www.feetistore.com/deals/${dealId}`}
         image={deal.image || undefined}
         type="article"
         keywords={`${deal.title}, bon plan, ${deal.category || 'offre'}, afrique, feeti`}

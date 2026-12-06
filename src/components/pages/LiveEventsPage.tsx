@@ -392,7 +392,7 @@ export function LiveEventsPage({
       <SEO
         title="Live — Streaming en direct"
         description="Regardez les événements en streaming live sur Feeti. Concerts, festivals, conférences en direct depuis l'Afrique."
-        url="https://feeti.io/live"
+        url="https://www.feetistore.com/live"
         keywords="live streaming afrique, concerts en direct, événements live, feeti live"
       />
       {/* Video Player Section */}

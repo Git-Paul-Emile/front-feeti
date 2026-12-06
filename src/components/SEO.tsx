@@ -10,7 +10,7 @@ interface SEOProps {
 }
 
 const SITE_NAME = 'Feeti'
-const BASE_URL = 'https://feeti.io'
+const BASE_URL = (import.meta.env.VITE_SITE_URL?.trim() || 'https://www.feetistore.com').replace(/\/+$/, '')
 const DEFAULT_IMAGE = `${BASE_URL}/logo.png`
 const FB_PAGE = 'https://www.facebook.com/profile.php?id=61577081093854'
 
@@ -20,11 +20,16 @@ const DEFAULT_DESCRIPTION =
 export const SEO = ({
   title = `${SITE_NAME} | Tickets · Accès · Loisirs · Streaming`,
   description = DEFAULT_DESCRIPTION,
-  url = BASE_URL,
+  url,
   image = DEFAULT_IMAGE,
   type = 'website',
   keywords,
 }: SEOProps) => {
+  // URL canonique : celle fournie par la page, sinon le chemin courant (et non la page d'accueil,
+  // qui ferait de chaque page un doublon de l'accueil pour les moteurs de recherche).
+  const canonicalUrl =
+    url ?? `${BASE_URL}${typeof window === 'undefined' ? '/' : window.location.pathname}`
+
   const fullTitle =
     title === `${SITE_NAME} | Tickets · Accès · Loisirs · Streaming`
       ? title
@@ -37,13 +42,13 @@ export const SEO = ({
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="author" content="Feeti" />
-      <link rel="canonical" href={url} />
+      <link rel="canonical" href={canonicalUrl} />
 
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={canonicalUrl} />
       <meta property="og:image" content={image} />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />

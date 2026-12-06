@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { allowAdminArea } from '../config/siteMode';
 import type { Country } from '../services/api/CountryAPI';
 import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from './ui/dropdown-menu';
@@ -100,7 +101,9 @@ export function Navbar({ currentUser, onLogout, onNavigate, currentPage, selecte
               {/* Direct click to dashboard based on role */}
               <button
                 onClick={() => {
-                  if (currentUser?.adminRole && ['super_admin', 'admin', 'moderator', 'support'].includes(currentUser.adminRole)) {
+                  // Sur le site public, un administrateur arrive dans l'espace organisateur ;
+                  // le back-office est sur le domaine d'administration (lien du menu).
+                  if (allowAdminArea && currentUser?.adminRole && ['super_admin', 'admin', 'moderator', 'support'].includes(currentUser.adminRole)) {
                     onNavigate('admin-dashboard');
                   } else if (currentUser?.role === 'organizer') {
                     onNavigate('organizer-dashboard');

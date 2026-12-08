@@ -14,7 +14,14 @@ const EARNING_RULES = [
   { icon: Store, action: 'Consommer chez un partenaire', points: '1 point par tranche de 1 000 FCFA' },
 ];
 
-const LEVELS = ['Mobembo', 'Elengi', 'Momi', 'Mwana', 'Boboto'];
+// Seuils identiques à ceux du serveur (loyalty.service.ts).
+const LEVELS = [
+  { name: 'Mobembo', threshold: 'Dès l’adhésion' },
+  { name: 'Elengi', threshold: '500 points' },
+  { name: 'Momi', threshold: '2 000 points' },
+  { name: 'Mwana', threshold: '5 000 points' },
+  { name: 'Boboto', threshold: '10 000 points' },
+];
 
 export function NaFeetiPage() {
   const { user } = useAuth();
@@ -73,7 +80,9 @@ export function NaFeetiPage() {
             </article>
           ))}
         </div>
-        <p className="mt-6 text-sm text-gray-600">Chaque point vaut 20 FCFA de réduction sur vos prochains billets.</p>
+        <p className="mt-6 text-sm text-gray-600">
+          Chaque point vaut 20 FCFA de réduction sur vos prochains billets, jusqu’à 50 % du prix du billet.
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
@@ -84,12 +93,20 @@ export function NaFeetiPage() {
           </p>
           <ol className="mt-8 flex flex-wrap gap-3">
             {LEVELS.map((level, index) => (
-              <li key={level} className="flex items-center gap-3 rounded-full bg-[#f4f4f0] px-5 py-2.5">
+              <li key={level.name} className="flex items-center gap-3 rounded-full bg-[#f4f4f0] px-5 py-2.5">
                 <span className="text-sm font-semibold text-[#16bda0]">{index + 1}</span>
-                <span className="font-medium text-gray-900">{level}</span>
+                <span className="font-medium text-gray-900">{level.name}</span>
+                <span className="text-sm text-gray-500">{level.threshold}</span>
               </li>
             ))}
           </ol>
+          <p className="mt-8 text-sm text-gray-600">
+            Conditions complètes dans le{' '}
+            <Link to="/legal/loyalty" className="font-semibold text-gray-900 underline underline-offset-4">
+              règlement du programme
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </div>

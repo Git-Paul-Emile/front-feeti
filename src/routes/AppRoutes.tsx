@@ -230,6 +230,8 @@ const PAGE_ROUTES: Record<string, string> = {
   'admin-financial': '/admin/finance',
   'admin-audit': '/admin/audit',
   'feeti-na-feeti': '/feeti-na-feeti',
+  'na-feeti': '/na-feeti',            // présentation publique du programme
+  'access-presentation': '/access',   // présentation publique de Fééti Access
   'user-profile': '/profile',
   'feeti-access': '/organizer',
   'creator-dashboard': '/creator',
@@ -1236,6 +1238,7 @@ export function AppRoutes() {
         <Route path="/legal/notice"       element={<LegalDocumentPage slug="notice" />} />
         <Route path="/legal/refund"       element={<LegalDocumentPage slug="refund" />} />
         <Route path="/legal/advertising"  element={<LegalDocumentPage slug="advertising" />} />
+        <Route path="/legal/loyalty"      element={<LegalDocumentPage slug="loyalty" />} />
         <Route path="/legal/faq"          element={<FAQPage />} />
         <Route path="/legal/contact"      element={<Navigate to="/contact" replace />} />
         <Route path="/contact"            element={<ContactPage />} />

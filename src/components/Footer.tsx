@@ -212,7 +212,7 @@ function BonPlanSection({ onNavigate }: { onNavigate: (page: string, params?: an
   const items = [
     { label: 'Bon plans par semaine', action: () => onNavigate('deals', { filter: 'weekly' }) },
     { label: 'Tous nos bons plans', action: () => onNavigate('deals') },
-    { label: 'Feeti Na Feeti', action: () => onNavigate('feeti-na-feeti') }
+    { label: 'Fééti Na Fééti', action: () => onNavigate('na-feeti') }
   ];
 
   return (
@@ -251,6 +251,12 @@ function QuickLinksSection({ onLegalPageNavigate, onNavigate }: { onLegalPageNav
           className="min-w-full opacity-60 hover:opacity-100 hover:text-[#16bda0] transition-all duration-200 relative shrink-0 text-left"
         >
           Nous contacter
+        </button>
+        <button
+          onClick={() => onNavigate('access-presentation')}
+          className="min-w-full opacity-60 hover:opacity-100 hover:text-[#16bda0] transition-all duration-200 relative shrink-0 text-left"
+        >
+          Fééti Access
         </button>
         <button
           onClick={() => onLegalPageNavigate('notice')}
@@ -555,7 +561,7 @@ function ResponsiveContainer({ children, onNavigate, onLegalPageNavigate }: {
               <nav className="space-y-3">
                 <button onClick={() => onNavigate('deals', { filter: 'weekly' })} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">Bon plans par semaine</button>
                 <button onClick={() => onNavigate('deals')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">Tous nos bons plans</button>
-                <button onClick={() => onNavigate('feeti-na-feeti')} className="block text-[#16bda0] hover:text-[#16bda0] hover:scale-105 transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]"><GiftIcon className="w-4 h-4 inline-block mr-1.5 -mt-0.5 align-middle" aria-hidden="true" />Feeti Na Feeti</button>
+                <button onClick={() => onNavigate('na-feeti')} className="block text-[#16bda0] hover:text-[#16bda0] hover:scale-105 transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]"><GiftIcon className="w-4 h-4 inline-block mr-1.5 -mt-0.5 align-middle" aria-hidden="true" />Fééti Na Fééti</button>
               </nav>
             </div>
             
@@ -574,6 +580,7 @@ function ResponsiveContainer({ children, onNavigate, onLegalPageNavigate }: {
               <nav className="space-y-3">
                 <button onClick={() => onLegalPageNavigate('faq')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">FAQs</button>
                 <button onClick={() => onLegalPageNavigate('contact')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">Nous contacter</button>
+                <button onClick={() => onNavigate('access-presentation')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">Fééti Access</button>
                 <button onClick={() => onLegalPageNavigate('notice')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">Mentions légales</button>
                 <button onClick={() => onLegalPageNavigate('terms')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">CGU</button>
                 <button onClick={() => onLegalPageNavigate('privacy')} className="block text-white/60 hover:text-[#16bda0] transition-colors text-left text-[16px] xl:text-[18px] 2xl:text-[20px]">Politiques de confidentialité</button>

@@ -20,7 +20,7 @@ export interface LegalDocument {
   blocks: LegalBlock[];
 }
 
-export type LegalSlug = 'privacy' | 'terms' | 'cookies' | 'notice' | 'refund' | 'advertising';
+export type LegalSlug = 'privacy' | 'terms' | 'cookies' | 'notice' | 'refund' | 'advertising' | 'loyalty';
 
 export const LEGAL_VERSION = 'Version 1.0';
 export const LEGAL_EFFECTIVE_DATE = '08 mars 2026';
@@ -501,6 +501,58 @@ export const LEGAL_DOCUMENTS: Record<LegalSlug, LegalDocument> = {
       list('E-mail commercial : ads@feeti.com', 'E-mail conformité : compliance@feeti.com', 'Téléphone : [+XXX XX XXX XXXX]'),
     ],
   },
+  // Règlement rédigé d'après les règles appliquées par le serveur (back/src/services/loyalty.service.ts).
+  // Toute modification du barème, des seuils ou du plafond doit être reportée ici.
+  loyalty: {
+    slug: 'loyalty',
+    letter: 'G',
+    title: 'Règlement du programme de fidélité Fééti Na Fééti',
+    shortTitle: 'Programme de fidélité',
+    description: 'Fonctionnement de Fééti Na Fééti : gain et utilisation des points, niveaux, avantages, fraude et modifications du programme.',
+    intro:
+      "Fééti Na Fééti est le programme de fidélité gratuit de Fééti. Il récompense les utilisateurs qui achètent des billets, participent à des événements et font découvrir Fééti. En participant au programme, vous acceptez le présent règlement, en complément des conditions générales d'utilisation.",
+    blocks: [
+      h2('1. Adhésion'),
+      p("Le programme est ouvert gratuitement à toute personne titulaire d'un compte Fééti. L'adhésion est automatique dès la création du compte. Un seul compte de fidélité est autorisé par personne."),
+      h2('2. Gagner des points'),
+      p('Des points sont crédités sur votre compte pour les actions suivantes :'),
+      list(
+        "Achat d'un billet : 1 point par tranche de 100 FCFA payée",
+        'Participation à un événement (billet validé à l\'entrée) : 200 points',
+        "Parrainage : 150 points lorsque votre filleul crée son compte avec votre code, puis 300 points lors de son premier événement",
+        'Partage d\'un événement : 20 points par partage, dans la limite de 10 partages par jour',
+        'Communauté : 50 points par publication, 10 points par commentaire, 5 points par « j\'aime »',
+        'Achat chez un établissement partenaire : 1 point par tranche de 1 000 FCFA',
+      ),
+      p('À partir du niveau Elengi, un bonus de points s\'applique sur ces actions (voir article 4). Les points sont crédités une fois l\'action confirmée. Fééti peut retirer les points correspondant à un achat remboursé ou annulé.'),
+      h2('3. Utiliser ses points'),
+      list(
+        '1 point vaut 20 FCFA de réduction sur l\'achat de billets sur Fééti.',
+        'Les points peuvent couvrir au maximum 50 % du montant d\'un billet ; le reste est réglé par un moyen de paiement habituel.',
+        'Les points peuvent aussi être échangés contre les récompenses proposées dans votre espace Fééti Na Fééti, dans la limite des stocks disponibles.',
+        'Les points n\'ont aucune valeur monétaire : ils ne sont ni remboursables, ni convertibles en argent, ni cessibles à un autre compte.',
+      ),
+      h2('4. Niveaux et avantages'),
+      p('Votre niveau dépend du nombre de points disponibles sur votre compte :'),
+      list(
+        'Mobembo : dès l\'adhésion',
+        'Elengi : à partir de 500 points',
+        'Momi : à partir de 2 000 points',
+        'Mwana : à partir de 5 000 points',
+        'Boboto : à partir de 10 000 points',
+      ),
+      p("Le niveau est recalculé à chaque mouvement de points : utiliser des points peut donc faire redescendre de niveau. Les avantages de chaque niveau (remises chez les partenaires, accès prioritaires, bonus de points) sont détaillés dans votre espace Fééti Na Fééti. Les avantages proposés par les établissements partenaires dépendent de leur offre et peuvent évoluer."),
+      h2('5. Durée de validité des points'),
+      p("Les points restent valables tant que votre compte Fééti est actif. La suppression du compte entraîne la perte définitive des points non utilisés."),
+      h2('6. Fraude et usage abusif'),
+      p("Fééti peut annuler les points obtenus de manière frauduleuse ou contraire au présent règlement (comptes multiples, faux parrainages, partages automatisés, achats fictifs) et, en cas d'abus avéré, suspendre la participation au programme ou le compte concerné, conformément aux conditions générales d'utilisation."),
+      h2('7. Évolution et fin du programme'),
+      p("Fééti peut faire évoluer le barème, les niveaux, les avantages ou le présent règlement. Les membres sont informés au moins 30 jours avant l'entrée en vigueur d'une modification défavorable. Les points déjà acquis restent acquis. En cas de fin du programme, les membres disposeront d'un délai d'au moins 30 jours pour utiliser leurs points."),
+      h2('8. Contact'),
+      p('Pour toute question sur votre compte de fidélité : support@feeti.com'),
+      note("Ce règlement complète les conditions générales d'utilisation de Fééti. En cas de contradiction, les dispositions du présent règlement prévalent pour ce qui concerne le programme de fidélité."),
+    ],
+  },
 };
 
-export const LEGAL_ORDER: LegalSlug[] = ['privacy', 'terms', 'cookies', 'notice', 'refund', 'advertising'];
+export const LEGAL_ORDER: LegalSlug[] = ['privacy', 'terms', 'cookies', 'notice', 'refund', 'advertising', 'loyalty'];

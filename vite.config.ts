@@ -1,7 +1,6 @@
 
   import { defineConfig } from 'vite';
   import react from '@vitejs/plugin-react-swc';
-  import sitemap from 'vite-plugin-sitemap';
   import { VitePWA } from 'vite-plugin-pwa';
   import path from 'path';
   import { webcrypto } from 'crypto';
@@ -16,36 +15,9 @@
   export default defineConfig(() => ({
     plugins: [
       react(),
-      sitemap({
-        hostname: 'https://www.feetistore.com',
-        outDir: 'build',
-        dynamicRoutes: [
-          '/',
-          '/events',
-          '/live',
-          '/replay',
-          '/blog',
-          '/deals',
-          '/deals/list',
-          '/leisure',
-          '/leisure/hotels',
-          '/leisure/restaurants',
-          '/leisure/sports',
-          '/leisure/envolee',
-          '/leisure/loisirs',
-          '/leisure/bar-night',
-          '/legal/terms',
-          '/legal/privacy',
-          '/legal/cookies',
-          '/legal/notice',
-          '/legal/refund',
-          '/legal/faq',
-          '/login',
-        ],
-        changefreq: 'weekly',
-        priority: 0.7,
-        lastmod: new Date().toISOString().split('T')[0],
-      }),
+      // Le sitemap n'est plus généré au build : un fichier statique masquerait /sitemap.xml,
+      // servi par le back (liste à jour des événements) via la réécriture de vercel.json.
+      // Le plugin générait aussi un robots.txt qui écrasait public/robots.txt.
       VitePWA({
         strategies: 'injectManifest', // Vite compile le SW, pas workbox-build (évite bug serialize-javascript)
         srcDir: 'src',

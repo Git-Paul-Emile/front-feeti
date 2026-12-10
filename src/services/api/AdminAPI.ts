@@ -55,6 +55,28 @@ const AdminAPI = {
     return res.data.data;
   },
 
+  /**
+   * Création d'un compte depuis le back-office (connexion + profil créés par le serveur).
+   * Les rôles moderator / admin / super_admin sont réservés aux super administrateurs.
+   */
+  async createUser(data: {
+    name: string;
+    email: string;
+    phone?: string;
+    password: string;
+    role: AdminUser['role'];
+  }): Promise<Pick<AdminUser, 'id' | 'name' | 'email' | 'role'>> {
+    try {
+      const res = await api.post('/api/admin/users', data);
+      return res.data.data;
+    } catch (error: any) {
+      // Remonte les erreurs par champ du serveur (validation 422, e-mail déjà utilisé 409)
+      const body = error?.response?.data;
+      if (body?.errors) throw Object.assign(new Error(body.message ?? 'Données invalides'), { errors: body.errors });
+      throw error;
+    }
+  },
+
   async updateUserRole(userId: string, role: string): Promise<{ id: string; name: string; email: string; role: string }> {
     const res = await api.patch(`/api/admin/users/${userId}/role`, { role });
     return res.data.data;

@@ -66,7 +66,6 @@ import axiosInstance from '../../api/axiosConfig.js';
 import EventsBackendAPI, { type BackendEvent } from '../../services/api/EventsBackendAPI';
 import AdminAPI, { type AdminUser, type TicketStats, type AdminTicket } from '../../services/api/AdminAPI';
 import CategoriesAPI, { type Category as EventCategory } from '../../services/api/CategoriesAPI';
-import AuthAPI from '../../services/api/AuthAPI';
 import DealsBackendAPI, { type BackendDeal, type DealInput, type DealCategory } from '../../services/api/DealsBackendAPI';
 import LeisureAPI, { type LeisureItem as BackendLeisureItem, type LeisureCategory as BackendLeisureCategory, type LeisureItemInput } from '../../services/api/LeisureAPI';
 import BlogAPI, { type BlogPost as ApiBlogPost, type BlogCategory as ApiBlogCategory, type BlogStats, parseTags } from '../../services/api/BlogAPI';
@@ -1485,10 +1484,15 @@ export function AdminDashboard({ currentUser, onBack }: AdminDashboardProps) {
     if (!createForm.name.trim() || createForm.name.trim().length < 2) errs.name = 'Nom requis (min. 2 caractères)';
     if (!createForm.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(createForm.email)) errs.email = 'Email invalide';
     if (createForm.phone.trim() && !/^\+?[0-9]{8,15}$/.test(createForm.phone.trim())) errs.phone = 'Numéro invalide (8–15 chiffres)';
+    // Comptes d'administration : règles renforcées (identiques à celles du serveur)
+    const adminAccount = ['moderator', 'admin', 'super_admin'].includes(createForm.role);
+    const minLength = adminAccount ? 12 : 8;
     if (!createForm.password) { errs.password = 'Mot de passe requis'; }
-    else if (createForm.password.length < 8) errs.password = 'Au moins 8 caractères';
+    else if (createForm.password.length < minLength) errs.password = `Au moins ${minLength} caractères`;
     else if (!/[A-Z]/.test(createForm.password)) errs.password = 'Au moins une majuscule';
     else if (!/[0-9]/.test(createForm.password)) errs.password = 'Au moins un chiffre';
+    else if (adminAccount && !/[a-z]/.test(createForm.password)) errs.password = 'Au moins une minuscule';
+    else if (adminAccount && !/[^A-Za-z0-9]/.test(createForm.password)) errs.password = 'Au moins un symbole';
     if (!createForm.confirmPassword) errs.confirmPassword = 'Confirmation requise';
     else if (createForm.confirmPassword !== createForm.password) errs.confirmPassword = 'Les mots de passe ne correspondent pas';
     return errs;
@@ -1500,12 +1504,13 @@ export function AdminDashboard({ currentUser, onBack }: AdminDashboardProps) {
     setCreateErrors({});
     setCreateLoading(true);
     try {
-      await AuthAPI.register({
+      // Création côté serveur : la session de l'administrateur connecté n'est pas affectée.
+      await AdminAPI.createUser({
         name: createForm.name.trim(),
         email: createForm.email.trim(),
         phone: createForm.phone.trim() || undefined,
         password: createForm.password,
-        role: createForm.role as 'user' | 'organizer',
+        role: createForm.role as AdminUser['role'],
       });
       toast.success('Utilisateur créé avec succès');
       setIsCreateUserOpen(false);
@@ -2768,7 +2773,11 @@ export function AdminDashboard({ currentUser, onBack }: AdminDashboardProps) {
                         />
                         {createErrors.password
                           ? <p className="text-xs text-red-500 mt-1">{createErrors.password}</p>
-                          : <p className="text-xs text-gray-400 mt-1">8 caractères min., 1 majuscule, 1 chiffre</p>
+                          : <p className="text-xs text-gray-400 mt-1">
+                              {['moderator', 'admin', 'super_admin'].includes(createForm.role)
+                                ? '12 caractères min., majuscule, minuscule, chiffre et symbole'
+                                : '8 caractères min., 1 majuscule, 1 chiffre'}
+                            </p>
                         }
                       </div>
                       <div>
@@ -2792,8 +2801,14 @@ export function AdminDashboard({ currentUser, onBack }: AdminDashboardProps) {
                           <SelectContent>
                             <SelectItem value="user">Utilisateur</SelectItem>
                             <SelectItem value="organizer">Organisateur</SelectItem>
-                            <SelectItem value="moderator">Modérateur</SelectItem>
-                            <SelectItem value="admin">Administrateur</SelectItem>
+                            {/* Rôles d'administration : réservés aux super administrateurs (contrôlé aussi par le serveur) */}
+                            {currentUser?.adminRole === 'super_admin' && (
+                              <>
+                                <SelectItem value="moderator">Modérateur</SelectItem>
+                                <SelectItem value="admin">Administrateur</SelectItem>
+                                <SelectItem value="super_admin">Super Admin</SelectItem>
+                              </>
+                            )}
                           </SelectContent>
                         </Select>
                       </div>
@@ -2840,10 +2855,12 @@ export function AdminDashboard({ currentUser, onBack }: AdminDashboardProps) {
                           <SelectContent>
                             <SelectItem value="user">Utilisateur</SelectItem>
                             <SelectItem value="organizer">Organisateur</SelectItem>
-                            <SelectItem value="moderator">Modérateur</SelectItem>
-                            <SelectItem value="admin">Administrateur</SelectItem>
                             {currentUser?.adminRole === 'super_admin' && (
-                              <SelectItem value="super_admin">Super Admin</SelectItem>
+                              <>
+                                <SelectItem value="moderator">Modérateur</SelectItem>
+                                <SelectItem value="admin">Administrateur</SelectItem>
+                                <SelectItem value="super_admin">Super Admin</SelectItem>
+                              </>
                             )}
                           </SelectContent>
                         </Select>

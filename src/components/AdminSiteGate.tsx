@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
-import { Navigate, Outlet, useLocation } from 'react-router-dom';
-import { ShieldAlert } from 'lucide-react';
+import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { LogOut, ShieldAlert } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
   adminSiteUrl,
@@ -58,5 +58,43 @@ export function AdminHostGate({ children }: { children: ReactNode }) {
   }
 
   if (!isAllowedOnAdminHost(location.pathname)) return <Navigate to="/admin" replace />;
-  return <>{children}</>;
+
+  // Sur le domaine d'administration, la barre de navigation publique est masquée :
+  // cette barre porte l'identité du compte connecté et la déconnexion.
+  return (
+    <>
+      {user && <AdminSessionBar name={user.name} role={user.adminRole} onLogout={logout} />}
+      {children}
+    </>
+  );
+}
+
+const ROLE_LABELS: Record<string, string> = {
+  super_admin: 'Super administrateur',
+  admin: 'Administrateur',
+  moderator: 'Modérateur',
+  support: 'Support',
+};
+
+function AdminSessionBar({ name, role, onLogout }: { name: string; role?: string; onLogout: () => Promise<void> }) {
+  const navigate = useNavigate();
+  return (
+    <div className="sticky top-0 z-50 flex items-center justify-between gap-4 bg-[#03033b] px-4 py-2 text-sm text-white sm:px-6">
+      <span className="truncate">
+        <span className="font-semibold">{name}</span>
+        {role && <span className="ml-2 text-white/60">· {ROLE_LABELS[role] ?? role}</span>}
+      </span>
+      <button
+        type="button"
+        onClick={async () => {
+          await onLogout();
+          navigate('/login', { replace: true });
+        }}
+        className="inline-flex shrink-0 items-center gap-2 rounded-full border border-white/30 px-4 py-1.5 font-medium hover:border-[#16bda0] hover:text-[#16bda0]"
+      >
+        <LogOut className="h-4 w-4" aria-hidden="true" />
+        Se déconnecter
+      </button>
+    </div>
+  );
 }

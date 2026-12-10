@@ -35,6 +35,27 @@ const PENDING_GOOGLE_TOKEN_KEY = "feeti2_google_pending_token";
 const PENDING_GOOGLE_NAME_KEY  = "feeti2_google_pending_name";
 const PENDING_GOOGLE_REDIRECT_KEY = "feeti2_google_redirect_pending";
 
+const PROFILE_RETRY_DELAYS_MS = [2000, 5000, 10000, 20000];
+
+/**
+ * Restaure le profil après un rechargement de page. Une panne temporaire (back Render qui se
+ * réveille, coupure réseau, 5xx) est réessayée au lieu de passer l'utilisateur en « déconnecté ».
+ * Un refus explicite du serveur (401, 403, 404) donne tout de suite « pas de profil ».
+ */
+async function loadProfileWithRetry(): Promise<AuthUser | null> {
+  for (let attempt = 0; attempt <= PROFILE_RETRY_DELAYS_MS.length; attempt++) {
+    try {
+      return await AuthAPI.getMe();
+    } catch (e) {
+      if (e instanceof ApiError && [401, 403, 404].includes(e.status)) return null;
+      const delay = PROFILE_RETRY_DELAYS_MS[attempt];
+      if (delay === undefined) break;
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+  return null;
+}
+
 export class ExpressAuthProvider implements AuthProvider {
   readonly mode = "express" as const;
 
@@ -45,12 +66,7 @@ export class ExpressAuthProvider implements AuthProvider {
         return;
       }
 
-      try {
-        const user = await this.getCurrentProfile();
-        await listener(user);
-      } catch {
-        await listener(null);
-      }
+      await listener(await loadProfileWithRetry());
     });
   }
 
